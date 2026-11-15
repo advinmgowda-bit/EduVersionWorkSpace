@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#001311">
+
+<title>EduVersion Nova | Academic workspace</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app-shell">
+
+<aside class="sidebar" id="sidebar">
+
+<a class="brand" href="#dashboard">
+<span class="brand-mark">E<span>✦</span></span>
+
+<span>
+<b>edu<span>version</span></b>
+<small>ACADEMIC WORKSPACE</small>
+</span>
+</a>
+
+<div class="workspace-label">WORKSPACE</div>
+
+<nav class="side-nav" aria-label="Main navigation">
+
+<button class="nav-item active" data-page="dashboard">
+<i>⌂</i>
+<span>Overview</span>
+<kbd>01</kbd>
+</button>
+
+<button class="nav-item" data-page="library">
+<i>▤</i>
+<span>My library</span>
+<kbd id="navMaterialCount">0</kbd>
+</button>
+
+<button class="nav-item" data-page="upload">
+<i>↥</i>
+<span>Upload center</span>
+<b class="nav-dot"></b>
+</button>
+
+<button class="nav-item" data-page="archive">
+<i>▣</i>
+<span>Archived</span>
+</button>
+
+<button class="nav-item" data-page="activity">
+<i>◷</i>
+<span>Activity log</span>
+</button>
+
+</nav>
+
+<div class="sidebar-bottom">
+
+<div class="storage-card">
+
+<div class="storage-top">
+<span>Workspace</span>
+<span class="storage-icon">✧</span>
+</div>
+
+<strong>Stay organised.</strong>
+
+<p>Keep every learning resource in one place.</p>
+
+<div class="storage-line">
+<span></span>
+</div>
+
+<small>YOUR ACADEMIC SPACE</small>
+
+</div>
+
+<button class="nav-item" data-page="settings">
+<i>⚙</i>
+<span>Preferences</span>
+</button>
+
+<div class="profile">
+
+<div class="avatar">EV</div>
+
+<div>
+<b>My workspace</b>
+<small>Personal library</small>
+</div>
+
+<span class="profile-menu">•••</span>
+
+</div>
+
+</div>
+
+</aside>
+
+<div class="mobile-scrim" id="scrim"></div>
+
+<main class="main-area">
+
+<header class="topbar">
+
+<button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+☰
+</button>
+
+<div class="breadcrumb">
+<span>Workspace</span>
+<i>/</i>
+<b id="pageCrumb">Overview</b>
+</div>
+
+<div class="top-actions">
+
+<label class="global-search">
+<span>⌕</span>
+<input id="globalSearch" placeholder="Search materials, subjects..." autocomplete="off">
+<kbd>/</kbd>
+</label>
+
+<button class="icon-btn" id="themeToggle" title="Toggle theme">☼</button>
+
+<button class="icon-btn notification-btn" id="helpBtn" title="Quick tips">?</button>
+
+<div class="top-avatar">EV</div>
+
+</div>
+
+</header>
+
+<div class="content-wrap">
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="page-dashboard">
+
+<div class="welcome-row">
+
+<div>
+
+<div class="eyebrow">
+<span class="pulse"></span>
+YOUR LEARNING SPACE
+</div>
+
+<h1>Make room for <em>great ideas.</em></h1>
+
+<p class="subheading">
+Your academic resources, organised and always up to date.
+</p>
+
+</div>
+
+<button class="primary-btn" data-go="upload">
+<span>＋</span> Add material
+</button>
+
+</div>
+
+<div class="hero-panel">
+
+<div class="hero-copy">
+
+<div class="hero-tag">
+EDUVERSION NOVA <span>✦</span>
+</div>
+
+<h2>One workspace.<br><span>Every version.</span></h2>
+
+<p>
+Keep course materials clear, current and easy to find.
+Pick up right where you left off.
+</p>
+
+<button class="hero-link" data-go="library">
+Explore your library <span>↗</span>
+</button>
+
+</div>
+
+<div class="hero-art" aria-hidden="true">
+
+<div class="orbit orbit-one"></div>
+<div class="orbit orbit-two"></div>
+
+<div class="art-card card-back">
+<span>DOC</span>
+<b>Research notes</b>
+<small>Version 2.1</small>
+</div>
+
+<div class="art-card card-front">
+<div class="art-file">✧</div>
+<span>PDF · UPDATED</span>
+<b>Learning<br>resources</b>
+<div class="art-progress"><i></i></div>
+<small>Organised in one place</small>
+</div>
+
+<div class="art-spark">✦</div>
+
+</div>
+
+</div>
+
+<div class="stats-grid">
+
+<article class="stat-card">
+<div class="stat-head">
+<span class="stat-icon purple">▤</span>
+<span class="stat-caption">LIBRARY</span>
+</div>
+<strong id="statMaterials">—</strong>
+<p>Active materials</p>
+<div class="stat-foot"><span class="trend">↗</span> Your current collection</div>
+</article>
+
+<article class="stat-card">
+<div class="stat-head">
+<span class="stat-icon blue">▧</span>
+<span class="stat-caption">COURSES</span>
+</div>
+<strong id="statCourses">—</strong>
+<p>Courses represented</p>
+<div class="stat-foot">Across your workspace</div>
+</article>
+
+<article class="stat-card">
+<div class="stat-head">
+<span class="stat-icon mint">◈</span>
+<span class="stat-caption">VERSIONS</span>
+</div>
+<strong id="statVersions">—</strong>
+<p>Saved file versions</p>
+<div class="stat-foot">Your revision trail</div>
+</article>
+
+<article class="stat-card">
+<div class="stat-head">
+<span class="stat-icon amber">▣</span>
+<span class="stat-caption">ARCHIVE</span>
+</div>
+<strong id="statArchived">—</strong>
+<p>Archived materials</p>
+<div class="stat-foot">Restorable anytime</div>
+</article>
+
+</div>
+
+<div class="dashboard-grid">
+
+<section class="panel recent-panel">
+
+<div class="panel-heading">
+
+<div>
+<span class="section-kicker">YOUR COLLECTION</span>
+<h3>Recently updated</h3>
+</div>
+
+<button class="text-btn" data-go="library">
+View library <span>→</span>
+</button>
+
+</div>
+
+<div id="recentList" class="recent-list">
+<div class="loading">Loading your materials…</div>
+</div>
+
+</section>
+
+<section class="panel subject-panel">
+
+<div class="panel-heading">
+
+<div>
+<span class="section-kicker">AT A GLANCE</span>
+<h3>Subject mix</h3>
+</div>
+
+<span class="mini-badge">ACTIVE</span>
+
+</div>
+
+<div id="subjectChart" class="subject-chart">
+<div class="loading">Building overview…</div>
+</div>
+
+<div class="chart-note">
+<span></span>
+Materials by subject
+</div>
+
+</section>
+
+</div>
+
+<section class="panel quick-panel">
+
+<div class="quick-intro">
+<span class="section-kicker">QUICK ACCESS</span>
+<h3>What would you like to do?</h3>
+</div>
+
+<button class="quick-action" data-go="upload">
+<span class="quick-symbol violet">↥</span>
+<span><b>Upload a resource</b><small>Add a new document</small></span>
+<i>↗</i>
+</button>
+
+<button class="quick-action" data-go="library">
+<span class="quick-symbol cyan">⌕</span>
+<span><b>Find a material</b><small>Browse your collection</small></span>
+<i>↗</i>
+</button>
+
+<button class="quick-action" data-go="activity">
+<span class="quick-symbol peach">◷</span>
+<span><b>See recent changes</b><small>Review your activity</small></span>
+<i>↗</i>
+</button>
+
+</section>
+
+</section>
+
+
+<!-- LIBRARY -->
+
+<section class="page" id="page-library">
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">YOUR KNOWLEDGE, IN ORDER</div>
+<h1>My <em>library.</em></h1>
+<p class="subheading">Browse, refine and manage every teaching resource.</p>
+</div>
+
+<button class="primary-btn" data-go="upload">＋ Add material</button>
+
+</div>
+
+<div class="library-toolbar">
+
+<label class="library-search">
+<span>⌕</span>
+<input id="librarySearch" placeholder="Search title, course or subject...">
+</label>
+
+<select id="courseFilter">
+<option value="">All courses</option>
+</select>
+
+<select id="subjectFilter">
+<option value="">All subjects</option>
+</select>
+
+<select id="sortSelect">
+<option value="newest">Recently added</option>
+<option value="oldest">Oldest first</option>
+<option value="title">Title A–Z</option>
+<option value="course">Course A–Z</option>
+</select>
+
+<div class="view-switch">
+<button class="selected" id="gridView" title="Grid view">▦</button>
+<button id="listView" title="List view">☷</button>
+</div>
+
+</div>
+
+<div class="results-line">
+<span id="resultCount">0 materials</span>
+<button class="subtle-btn" id="exportBtn">⇩ Export CSV</button>
+</div>
+
+<div id="materialsGrid" class="materials-grid"></div>
+
+<div id="libraryEmpty" class="empty-state hidden">
+
+<div>⌕</div>
+
+<h3>No matching materials</h3>
+
+<p>Try a different search or add a resource to your library.</p>
+
+<button class="primary-btn" data-go="upload">＋ Upload material</button>
+
+</div>
+
+</section>
+
+
+<!-- UPLOAD CENTER -->
+
+<section class="page" id="page-upload">
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">GROW YOUR LIBRARY</div>
+<h1>Upload <em>center.</em></h1>
+<p class="subheading">Add new teaching resources or update existing materials.</p>
+</div>
+
+</div>
+
+<div class="upload-layout">
+
+<form id="uploadForm" class="panel upload-form">
+
+<div class="form-title">
+
+<span class="form-icon">↥</span>
+
+<div>
+<h3>Manage teaching materials</h3>
+<p>Upload a new resource or update an existing one.</p>
+</div>
+
+</div>
+
+<div class="form-grid">
+
+<label class="field full">
+
+<span>Upload option *</span>
+
+<select id="uploadMode">
+<option value="new">Upload New Material</option>
+<option value="version">Add New Version</option>
+</select>
+
+</label>
+
+
+<label class="field full hidden" id="existingMaterialField">
+
+<span>Select Existing Material *</span>
+
+<select id="existingMaterial">
+<option value="">Choose a material</option>
+</select>
+
+</label>
+
+
+<label class="field full" id="titleField">
+
+<span>Material title *</span>
+
+<input
+name="title"
+id="uploadTitle"
+required
+maxlength="150"
+placeholder="e.g. Unit 1 — Introduction to AI"
+>
+
+</label>
+
+
+<label class="field" id="courseField">
+
+<span>Course *</span>
+
+<input
+name="course"
+required
+placeholder="e.g. B.Tech AI & ML"
+>
+
+</label>
+
+
+<label class="field" id="subjectField">
+
+<span>Subject *</span>
+
+<input
+name="subject"
+required
+placeholder="e.g. Machine Learning"
+>
+
+</label>
+
+
+<label class="field" id="versionField">
+
+<span>Version number *</span>
+
+<input
+name="version"
+id="uploadVersion"
+value="1.0"
+required
+placeholder="1.0"
+>
+
+</label>
+
+
+<label class="field" id="descriptionField">
+
+<span>Change note</span>
+
+<input
+name="description"
+placeholder="Initial upload or describe changes"
+>
+
+</label>
+
+
+<div class="field full">
+
+<span>Choose a file *</span>
+
+<label class="dropzone" id="dropzone">
+
+<input
+type="file"
+name="file"
+id="fileInput"
+accept=".pdf,.doc,.docx,.ppt,.pptx"
+required
+>
+
+<span class="drop-icon">⇧</span>
+
+<b>Drop your file here, or <u>browse</u></b>
+
+<small>
+PDF, DOC, DOCX, PPT or PPTX · Maximum 16 MB
+</small>
+
+<span class="file-selected" id="fileSelected"></span>
+
+</label>
+
+</div>
+
+</div>
+
+<div class="form-actions">
+
+<span class="form-hint">
+Your previous versions remain safe and accessible.
+</span>
+
+<button class="primary-btn" type="submit" id="uploadSubmit">
+Upload material <span>→</span>
+</button>
+
+</div>
+
+</form>
+
+
+<aside class="upload-aside">
+
+<div class="aside-note">
+
+<span>✦</span>
+
+<h3>Keep your work evolving.</h3>
+
+<p>
+Every new upload starts a version trail.
+Add later revisions from your library without losing the previous file.
+</p>
+
+</div>
+
+<div class="format-card">
+
+<b>Supported formats</b>
+
+<div>
+<span>PDF</span>
+<span>DOC</span>
+<span>DOCX</span>
+<span>PPT</span>
+<span>PPTX</span>
+</div>
+
+<small>Files up to 16 MB each</small>
+
+</div>
+
+</aside>
+
+</div>
+
+</section>
+
+
+<!-- ARCHIVE -->
+
+<section class="page" id="page-archive">
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">OUT OF SIGHT, NOT GONE</div>
+<h1>Your <em>archive.</em></h1>
+<p class="subheading">Keep older resources without cluttering your active library.</p>
+</div>
+
+</div>
+
+<div id="archivedGrid" class="materials-grid"></div>
+
+<div id="archiveEmpty" class="empty-state">
+
+<div>▣</div>
+
+<h3>Your archive is clear</h3>
+
+<p>Materials you archive will appear here, ready to restore whenever you need them.</p>
+
+</div>
+
+</section>
+
+
+<!-- ACTIVITY -->
+
+<section class="page" id="page-activity">
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">THE STORY OF YOUR WORK</div>
+<h1>Activity <em>log.</em></h1>
+<p class="subheading">A timeline of the latest changes to your resources.</p>
+</div>
+
+</div>
+
+<div class="panel activity-panel">
+
+<div id="activityList" class="activity-list">
+<div class="loading">Loading activity…</div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+
+<section class="page" id="page-settings">
+
+<div class="page-heading">
+
+<div>
+<div class="eyebrow">MAKE IT YOURS</div>
+<h1>Workspace <em>preferences.</em></h1>
+<p class="subheading">A few controls to make your workspace feel right.</p>
+</div>
+
+</div>
+
+<div class="panel settings-panel">
+
+<div class="setting-row">
+
+<div>
+<b>Appearance</b>
+<p>Choose a light or dark workspace theme.</p>
+</div>
+
+<button class="setting-control" id="settingsTheme">
+Switch theme
+</button>
+
+</div>
+
+<div class="setting-row">
+
+<div>
+<b>Default library view</b>
+<p>Choose how materials appear when you open the library.</p>
+</div>
+
+<select id="defaultView" class="setting-control">
+<option value="grid">Grid</option>
+<option value="list">List</option>
+</select>
+
+</div>
+
+<div class="setting-row">
+
+<div>
+<b>Keyboard shortcut</b>
+<p>Press / from anywhere to focus search.</p>
+</div>
+
+<kbd class="shortcut-key">/</kbd>
+
+</div>
+
+<div class="setting-row">
+
+<div>
+<b>About EduVersion Nova</b>
+<p>Academic material organisation and version tracking.</p>
+</div>
+
+<span class="version-pill">NOVA · 1.0</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+
+<span>EDUVERSION NOVA</span>
+
+<span>Thoughtfully organised learning.</span>
+
+<span>LOCAL WORKSPACE · <b id="footerYear"></b></span>
+
+</footer>
+
+</div>
+
+</main>
+
+</div>
+
+
+<!-- TOAST NOTIFICATIONS -->
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+
+<!-- MODAL -->
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+<div class="modal-head">
+
+<div>
+<span class="section-kicker" id="modalKicker">MATERIAL</span>
+<h3 id="modalTitle">Material details</h3>
+</div>
+
+<button class="modal-close" id="modalClose" aria-label="Close">×</button>
+
+</div>
+
+<div id="modalBody"></div>
+
+</div>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
